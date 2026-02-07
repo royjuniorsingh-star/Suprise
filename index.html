@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wait For It 🤍</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #2b1d33, #120c18);
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .page {
+    display: none;
+    max-width: 900px;
+    padding: 45px;
+    animation: softPop 1.6s ease;
+    z-index: 2;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  h1 {
+    font-size: 3.1em;
+    margin-bottom: 28px;
+    color: #ffd6e8;
+    text-shadow: 0 0 25px rgba(255,214,232,0.9);
+  }
+
+  p {
+    font-size: 1.65em;
+    line-height: 2;
+    color: #f7e9f2;
+  }
+
+  .btn {
+    margin-top: 45px;
+    padding: 16px 50px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ffb3c6, #ffc8dd);
+    color: #2b1d33;
+    cursor: pointer;
+    box-shadow: 0 0 35px rgba(255,179,198,0.7);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 50px rgba(255,179,198,1);
+  }
+
+  .float {
+    position: absolute;
+    font-size: 2em;
+    animation: floatUp 9s linear forwards;
+    opacity: 0.85;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(110vh); opacity: 0; }
+    to { transform: translateY(-140px); opacity: 1; }
+  }
+
+  @keyframes softPop {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Hey 👀</h1>
+  <p>
+    Okay wait… don’t rush.<br>
+    This is important 😌
+  </p>
+  <button class="btn" onclick="next()">Tap</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Still here? 😏</h1>
+  <p>
+    Good.<br>
+    Because I’m not done yet.
+  </p>
+  <button class="btn" onclick="next()">Again</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>Hmm 🤔</h1>
+  <p>
+    You’re kinda cute for clicking all these pages.
+  </p>
+  <button class="btn" onclick="next()">One more</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>Okay okay 😳</h1>
+  <p>
+    Now it’s getting serious…<br>
+    Are you ready?
+  </p>
+  <button class="btn" onclick="next()">I’m ready</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page">
+  <h1>💖💖💖</h1>
+  <p style="font-size:1.9em;">
+    I love you my cutie pie 🥹💗<br>
+    mwahhhhhhhhhhh 😘😘😘
+  </p>
+</div>
+
+<script>
+  let current = 0;
+  const pages = document.querySelectorAll('.page');
+
+  function next() {
+    pages[current].classList.remove('active');
+    current++;
+    pages[current].classList.add('active');
+    floaties();
+  }
+
+  function floaties() {
+    const icons = ["💗","💖","🤍","🫶","✨","🥰","😘"];
+    for (let i = 0; i < 12; i++) {
+      const f = document.createElement("div");
+      f.className = "float";
+      f.textContent = icons[Math.floor(Math.random() * icons.length)];
+      f.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 9000);
+    }
+  }
+
+  setInterval(floaties, 2200);
+</script>
+
+</body>
+</html>
